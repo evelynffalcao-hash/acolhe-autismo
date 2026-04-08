@@ -1,0 +1,61 @@
+Nome do app: Acolhe TEA
+Forma: HTML
+endereço da pasta: C:\Users\CLIENTE\OneDrive\Desktop\acolhetea
+
+Página Inicial: #Mensagem: Seja Bem-Vindo ao Acolhe TEA, clique no botão iniciar
+
+Botão: Iniciar
+
+#Próxima página
+Mensagem: Vamos começar? Escolha uma das opções (mensagem escrita e falada)
+
+Três Botões: Botão 1 Higiene , Botão 2 Cortesia e Convivência , Botão 3 Emoções.
+
+No botão 1:Higiene
+#nome da imagem: imagem_inicio_higiene.png
+
+#nomes dos arquivos de imagem: escovando_os_dentes.png; cortar_as_unhas.png; lavando_as_maos.png; roupas_limpas.png; tomar_banho.png
+
+cinco imagens, cada imagem deve ter o som com o nome da imagem.
+
+A criança clica na imagem e além de escrito, na fonte arial, deve ter o som. 
+
+#Nesse bloco deve conter os botões voltar (para ir para a pagina inicial)
+#Nesse bloco deve ter o botão de Doação: link.mercadopago.com.br/acolhertea
+57864ea3-4b2c-4f6d-94ec-5a2e56b01544
+
+Nesse bloco deve conter o botão Vamos Praticar? (quando clicado deve ter som)
+
+Os exercícios devem ser: a imagem , três caixas com uma opção certa e duas erradas, caso a criança erre uma vez vir a mensagem: Vamos tentar de novo, se a criança erra novamente vira a mensagem explicando a opção correta e passa para o próximo exercício. Looping gerando diversas combinações sobre o que foi aprendido nesse bloco.
+
+caso a criança se case desse bloco deve ter botão menu principal que vai para a pagina que tem os outros blocos 
+
+Botão 2: Cortesia e Convivência
+#nome da imagem: imagem_inicio_cortesia.png
+
+sete imagens, cada imagem deve ter o som com o nome da imagem.
+
+A criança clica na imagem e além de escrito, na fonte arial, deve ter o som.
+
+Nesse bloco deve conter o botão Vamos Praticar? (quando clicado deve ter som)
+
+Os exercícios devem ser: a imagem , três caixas com uma opção certa e duas erradas, caso a criança erre uma vez vir a mensagem: Vamos tentar de novo, se a criança erra novamente vira a mensagem explicando a opção correta e passa para o próximo exercício. Looping gerando diversas combinações sobre o que foi aprendido nesse bloco.
+
+caso a criança se case desse bloco deve ter botão menu principal que vai para a pagina que tem os outros blocos 
+
+
+Botão 3: Emoções
+#nome da imagem: imagem_inicio_emocoes.png
+
+
+Alegria, Tristeza, Medo, Raiva, Nojo, Surpresa, vergonha
+
+sete imagens, cada imagem deve ter o som com o nome da imagem.
+
+A criança clica na imagem e além de escrito, na fonte arial, deve ter o som.
+
+Nesse bloco deve conter o botão Vamos Praticar? (quando clicado deve ter som)
+
+Os exercícios devem ser: a imagem , três caixas com uma opção certa e duas erradas, caso a criança erre uma vez vir a mensagem: Vamos tentar de novo, se a criança erra novamente vira a mensagem explicando a opção correta e passa para o próximo exercício. Looping gerando diversas combinações sobre o que foi aprendido nesse bloco.
+
+caso a criança se case desse bloco deve ter botão menu principal que vai para a pagina que tem os outros blocos 

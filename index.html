@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Acolhe TEA</title>
+    <style>
+        :root { --azul: #2196f3; --verde: #4caf50; --fundo: #f0f7ff; }
+        body { font-family: Arial, sans-serif; background-color: var(--fundo); margin: 0; text-align: center; }
+        .tela { display: none; padding: 20px; min-height: 80vh; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; position: relative; }
+        .ativa { display: flex; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .btn-grande { padding: 20px 50px; font-size: 1.8rem; border: none; border-radius: 50px; cursor: pointer; background: var(--verde); color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin: 15px; font-weight: bold; }
+        .btn-opcao { background: white; border: 3px solid var(--azul); padding: 15px; border-radius: 15px; width: 320px; font-size: 1.4rem; cursor: pointer; margin: 10px; font-weight: bold; transition: 0.2s; }
+        .btn-voltar { position: absolute; top: 20px; left: 20px; padding: 12px 25px; cursor: pointer; background: #ff5252; border: none; border-radius: 10px; color: white; font-weight: bold; z-index: 10; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1100px; width: 100%; margin: 20px auto; }
+        .card { background: white; padding: 20px; border-radius: 25px; cursor: pointer; border: 5px solid transparent; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: 0.3s; }
+        .card img { width: 220px; height: 220px; object-fit: contain; }
+        .caixa-quizz { border: 8px solid var(--azul); border-radius: 30px; background: white; width: 380px; height: 300px; display: flex; align-items: center; justify-content: center; margin: 20px auto; }
+        .caixa-quizz img { max-width: 90%; max-height: 90%; }
+        .sessao-doacao { background: white; padding: 20px; border-radius: 20px; border: 2px dashed var(--azul); margin: 20px auto; max-width: 600px; }
+        .btn-doar { display: inline-block; padding: 12px 25px; background: #009ee3; color: white; text-decoration: none; border-radius: 10px; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="tela-inicio" class="tela ativa">
+        <h1 style="color: var(--azul); font-size: 4.5rem; margin-bottom: 10px;">Acolhe TEA</h1>
+        <p style="font-size: 1.8rem; color: #555; margin-bottom: 30px;">Bem-vindo ao Acolhe TEA! 💙</p>
+        <button class="btn-grande" onclick="entrarComBoasVindas()">Entrar ▶️</button>
+    </div>
+
+    <div id="tela-menu" class="tela">
+        <button class="btn-voltar" onclick="irPara('tela-inicio')">⬅️ Voltar</button>
+        <h1 style="color: var(--azul); margin-top: 60px;">Escolha uma Categoria:</h1>
+        <div class="grid">
+            <div class="card" onclick="abrirBloco('higiene')"><img src="imagem_inicio_higiene.png" onerror="this.src='https://via.placeholder.com/200?text=Higiene'"><h3>Higiene</h3></div>
+            <div class="card" onclick="abrirBloco('cortesia')"><img src="imagem_inicio_cortesia.png" onerror="this.src='https://via.placeholder.com/200?text=Cortesia'"><h3>Cortesia</h3></div>
+            <div class="card" onclick="abrirBloco('emocoes')"><img src="imagem_inicio_emocoes.png" onerror="this.src='https://via.placeholder.com/200?text=Emoções'"><h3>Emoções</h3></div>
+        </div>
+    </div>
+
+    <div id="tela-aprendizado" class="tela">
+        <button class="btn-voltar" style="background: #ccc; color: black;" onclick="irPara('tela-menu')">⬅️ Categorias</button>
+        <h1 id="titulo-bloco" style="color: var(--azul); margin-top: 60px;"></h1>
+        <div class="grid" id="lista-itens"></div>
+        <button class="btn-grande" onclick="iniciarPratica()">Vamos Praticar? ✍️</button>
+    </div>
+
+    <div id="tela-quizz" class="tela">
+        <button class="btn-voltar" onclick="irPara('tela-menu')">⬅️ Sair</button>
+        <div class="caixa-quizz"><img id="img-quizz" src=""></div>
+        <div id="opcoes-quizz"></div>
+        <h2 id="feedback"></h2>
+    </div>
+
+    <div id="bloco-doacao" class="sessao-doacao">
+        <p><strong>Apoie o Projeto Acolhe TEA</strong></p>
+        <p style="font-size: 0.9rem;">Pix: 57864ea3-4b2c-4f6d-94ec-5a2e56b01544</p>
+        <a href="https://link.mercadopago.com.br/acolhertea" target="_blank" class="btn-doar">Doar via Mercado Pago</a>
+    </div>
+
+    <script>
+        let blocoAtual = ""; let exercicios = []; let indexEx = 0; let errosTentativa = 0;
+        const dados = {
+            higiene: [{n:"Escovar os dentes",i:"escovando_os_dentes.png"},{n:"Cortar as unhas",i:"cortar_as_unhas.png"},{n:"Lavar as mãos",i:"lavando_as_maos.png"},{n:"Roupas limpas",i:"roupas_limpas.png"},{n:"Tomar banho",i:"tomar_banho.png"}],
+            cortesia: [{n:"Bom Dia",i:"bom_dia.png"},{n:"Boa Tarde",i:"boa_tarde.png"},{n:"Boa Noite",i:"boa_noite.png"},{n:"Por Favor",i:"porfavor.png"},{n:"Obrigado Obrigada",i:"agradecimento.png"},{n:"Pedir Licença",i:"pedir_licenca.png"}],
+            emocoes: [{n:"Alegria",i:"alegria.png"},{n:"Tristeza",i:"tristeza.png"},{n:"Medo",i:"medo.png"},{n:"Nojo",i:"nojo.png"},{n:"Raiva",i:"raiva.png"},{n:"Surpresa",i:"surpresa.png"},{n:"Vergonha",i:"vergonha.png"}]
+        };
+
+        function falar(t) { 
+            window.speechSynthesis.cancel(); 
+            const m = new SpeechSynthesisUtterance(t); 
+            m.lang = 'pt-BR'; 
+            window.speechSynthesis.speak(m); 
+        }
+
+        // AGORA SIM: Fala e muda de página ao mesmo tempo sem criar tela extra!
+        function entrarComBoasVindas() {
+            falar("Olá! Seja bem-vindo ao Acolhe TÊ Ê Á!");
+            irPara('tela-menu');
+        }
+        
+        function irPara(id) { 
+            document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+            document.getElementById(id).classList.add('ativa');
+            document.getElementById('bloco-doacao').style.display = (id === 'tela-quizz') ? 'none' : 'block';
+        }
+
+        function abrirBloco(bloco) {
+            blocoAtual = bloco; irPara('tela-aprendizado');
+            const titulosMap = { higiene: "HIGIENE", cortesia: "CORTESIA", emocoes: "EMOÇÕES" };
+            document.getElementById('titulo-bloco').innerText = titulosMap[bloco];
+            document.getElementById('lista-itens').innerHTML = dados[bloco].map(item => `
+                <div class="card" onclick="falar('${item.n}')"><img src="${item.i}" onerror="this.src='https://via.placeholder.com/200?text=Imagem'"><p><strong>${item.n}</strong></p></div>
+            `).join('');
+        }
+
+        function iniciarPratica() {
+            falar("Vamos praticar?"); indexEx = 0; 
+            let base = dados[blocoAtual]; exercicios = [];
+            while(exercicios.length < 12) { exercicios = exercicios.concat(base); }
+            exercicios = exercicios.sort(() => Math.random() - 0.5).slice(0, 12);
+            irPara('tela-quizz'); montarPergunta();
+        }
+
+        function montarPergunta() {
+            if(indexEx >= 12) { falar("Parabéns! Você completou os 12 exercícios!"); irPara('tela-menu'); return; }
+            errosTentativa = 0;
+            const atual = exercicios[indexEx];
+            document.getElementById('img-quizz').src = atual.i;
+            document.getElementById('img-quizz').dataset.c = atual.n;
+            document.getElementById('feedback').innerText = "";
+            let opts = [atual.n];
+            let todos = Object.values(dados).flat().map(i => i.n);
+            while(opts.length < 3) {
+                let r = todos[Math.floor(Math.random() * todos.length)];
+                if(!opts.includes(r)) opts.push(r);
+            }
+            opts.sort(() => Math.random() - 0.5);
+            document.getElementById('opcoes-quizz').innerHTML = opts.map(o => `
+                <button class="btn-opcao" onclick="validar('${o}')">${o}</button>
+            `).join('');
+        }
+
+        function validar(escolha) {
+            const correta = document.getElementById('img-quizz').dataset.c;
+            if(escolha === correta) {
+                falar("Muito bem! Você Acertou!");
+                document.getElementById('feedback').innerHTML = "<span style='color:green'>🎉 Acertou! (" + (indexEx + 1) + "/12)</span>";
+                setTimeout(() => { indexEx++; montarPergunta(); }, 1500);
+            } else {
+                errosTentativa++;
+                if(errosTentativa >= 2) {
+                    falar("Essa imagem representa " + correta + ". Vamos para a próxima.");
+                    document.getElementById('feedback').innerHTML = "<span style='color:red'>A resposta correta era: " + correta + "</span>";
+                    setTimeout(() => { indexEx++; montarPergunta(); }, 3000);
+                } else {
+                    falar("Tente de novo");
+                    document.getElementById('feedback').innerHTML = "<span style='color:orange'>🔁 Tente mais uma vez!</span>";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
